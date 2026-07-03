@@ -1,0 +1,48 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog', (p) => !p.data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+// 公開予定のテーマ(初期記事テーマリストより)
+const upcoming = [
+  'ベビーシッターに預けるのは不安?安全性を確かめる5つのチェックポイント',
+  'ベビーシッターの料金はいくら?相場と料金の内訳を解説',
+  '家事代行とベビーシッターの違いは?どちらを選ぶべきか・併用の考え方',
+  '初めてベビーシッターを頼むには?申込から初回訪問までの流れと準備',
+];
+---
+
+<Base
+  title="ブログ・お知らせ|ペアレントスケッター"
+  description="ペアレントスケッターのブログ。カメラ付きベビーシッター・家事代行に関するお役立ち情報を、代表・住永愛香がお届けします。"
+  crumbs={[{ name: 'ブログ' }]}
+>
+  <div class="page-head">
+    <h1>📝 ブログ・お知らせ</h1>
+    <p>子育てと暮らしのお役立ち情報を、代表・住永愛香がお届けします</p>
+  </div>
+
+  <section class="section">
+    <div class="container" style="max-width:800px">
+      {posts.map((p) => (
+        <a class="card" href={`/blog/${p.id}`} style="display:block;text-decoration:none;margin-bottom:20px">
+          <h2 style="margin:0 0 8px;font-size:1.2rem">{p.data.title}</h2>
+          <p class="muted" style="margin:0 0 8px;font-size:0.85rem">
+            {p.data.pubDate.toLocaleDateString('ja-JP')} 公開
+            {p.data.updatedDate && `(${p.data.updatedDate.toLocaleDateString('ja-JP')} 更新)`}
+            |著者:代表 住永愛香
+          </p>
+          <p style="margin:0" class="muted">{p.data.description}</p>
+        </a>
+      ))}
+
+      <h2 class="mt-lg">今後公開予定の記事</h2>
+      <ul>
+        {upcoming.map((t) => <li class="muted">{t}(準備中)</li>)}
+      </ul>
+    </div>
+  </section>
+</Base>

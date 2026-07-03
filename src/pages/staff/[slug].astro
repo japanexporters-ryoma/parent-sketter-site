@@ -1,0 +1,50 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const staff = await getCollection('staff');
+  return staff.map((s) => ({ params: { slug: s.id }, props: { entry: s } }));
+}
+
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+---
+
+<Base
+  title={`${d.name}|スケッター紹介|ペアレントスケッター`}
+  description={d.intro}
+  crumbs={[{ name: 'スケッター紹介', href: '/staff' }, { name: d.name }]}
+>
+  <section class="section">
+    <div class="container" style="max-width:760px">
+      <div class="center">
+        <div class="avatar" style={`background:${d.color};width:128px;height:128px;font-size:2.6rem`}>
+          {d.name.charAt(0)}
+        </div>
+        <h1 style="margin:8px 0 4px">{d.name}</h1>
+        <div>{d.services.map((s) => <span class="tag">{s}</span>)}</div>
+      </div>
+
+      <table class="data mt-lg">
+        <tbody>
+          <tr><th>対応サービス</th><td>{d.services.join(' / ')}</td></tr>
+          <tr><th>対応エリア</th><td>{d.areas}</td></tr>
+          <tr><th>稼働時間帯</th><td>{d.hours}</td></tr>
+          <tr><th>保有資格</th><td>{d.qualifications.length > 0 ? d.qualifications.join('、') : '準備中'}</td></tr>
+        </tbody>
+      </table>
+
+      <p class="mt-lg"><strong>{d.intro}</strong></p>
+
+      <div class="prose"><Content /></div>
+
+      <div class="card center mt-lg" style="background:var(--cream)">
+        <h3>このスケッターに依頼したい</h3>
+        <p class="muted">予約カレンダーは準備中です。当面はお問い合わせからご指名ください。</p>
+        <a class="btn btn-grad" href="/contact">お問い合わせで相談する</a>
+      </div>
+    </div>
+  </section>
+</Base>

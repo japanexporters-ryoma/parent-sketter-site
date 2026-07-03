@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import StaffCard from '../../components/StaffCard.astro';
+import { getCollection } from 'astro:content';
+
+const staff = (await getCollection('staff', (s) => s.data.active)).sort(
+  (a, b) => a.data.order - b.data.order
+);
+---
+
+<Base
+  title="スケッター紹介(スタッフ一覧)|ペアレントスケッター"
+  description="ペアレントスケッターのスタッフ「スケッター」をご紹介。対応サービス・エリア・保有資格・自己紹介を事前にご確認いただけます。"
+  crumbs={[{ name: 'スケッター紹介' }]}
+>
+  <div class="page-head">
+    <h1>🌟 スケッター紹介</h1>
+    <p>お伺いするのは、本人確認・面談を経て登録されたプロのスタッフです</p>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="placeholder-note">【プレースホルダー】現在表示中のスタッフはダミーです。実スタッフの情報が揃い次第、差し替えます。</div>
+      <div class="card-grid cols-3">
+        {staff.map((s) => <StaffCard staff={s} />)}
+      </div>
+      <p class="center mt-lg muted">
+        予約カレンダー(空き状況の確認・予約申込)は現在準備中です。<br />
+        当面は<a href="/contact">お問い合わせ</a>からご希望をお知らせください。
+      </p>
+    </div>
+  </section>
+</Base>

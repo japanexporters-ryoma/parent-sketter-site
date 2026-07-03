@@ -1,0 +1,109 @@
+---
+import Base from '../layouts/Base.astro';
+import CameraTrust from '../components/CameraTrust.astro';
+
+// Service + Offer 構造化データ(要件定義書 7.2 A2:料金を機械可読に)
+const serviceLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'ペアレントスケッター ベビーシッターサービス',
+  serviceType: 'ベビーシッター(カメラ付き)',
+  provider: { '@type': 'Organization', name: 'ジーウェルビー合同会社' },
+  offers: {
+    '@type': 'Offer',
+    price: '3129',
+    priceCurrency: 'JPY',
+    description: '1時間あたり3,129円(交通費実費別途)',
+  },
+};
+---
+
+<Base
+  title="ベビーシッターサービス(1時間3,129円)|ペアレントスケッター"
+  description="ペアレントスケッターのベビーシッターは1時間3,129円(交通費実費別途)。カメラによる安心の見える化つき。保育のプロがご自宅でお子さまをお預かりします。"
+  jsonLd={[serviceLd]}
+  crumbs={[{ name: 'ベビーシッターサービス' }]}
+>
+  <div class="page-head">
+    <h1>👶 ベビーシッターサービス</h1>
+    <p>保育のプロが、ご自宅でお子さまの「いつも通り」を守ります</p>
+  </div>
+
+  <section class="section">
+    <div class="container" style="max-width:840px">
+      <h2>サービス内容</h2>
+      <p>
+        ご自宅でのお預かり・見守り・遊びのサポートを中心に、保育園・幼稚園への送迎、
+        簡単な食事のお手伝いまで対応します。<strong>ご希望によりカメラでの記録が可能</strong>で、
+        お仕事中でもお子さまの様子を確認できます。
+      </p>
+      <ul>
+        <li>ご自宅でのお預かり(0歳〜対応。月齢・年齢の詳細条件は準備中)</li>
+        <li>保育園・幼稚園・習い事への送迎</li>
+        <li>遊び・読み聞かせ・宿題の見守り</li>
+        <li>お子さまの食事・入浴のサポート</li>
+      </ul>
+
+      <h2>料金</h2>
+      <table class="data">
+        <tbody>
+          <tr><th>基本料金</th><td><strong>1時間 3,129円</strong></td></tr>
+          <tr><th>交通費</th><td>実費(別途)</td></tr>
+          <tr><th>対応時間帯</th><td>準備中(確定次第掲載します)</td></tr>
+          <tr><th>対応エリア</th><td>準備中(確定次第掲載します)</td></tr>
+        </tbody>
+      </table>
+
+      <h2>ご利用の流れ</h2>
+      <ol class="flow mt-lg">
+        <li><h3>お申込み</h3><p>下のフォームまたはお問い合わせから。</p></li>
+        <li><h3>ヒアリング</h3><p>お子さまの状況・ご希望を丁寧にお伺いします。</p></li>
+        <li><h3>マッチング</h3><p>ご希望に合うスケッターをご紹介します。</p></li>
+        <li><h3>初回訪問</h3><p>顔合わせと引き継ぎ。カメラご利用の場合は設置位置もご相談。</p></li>
+        <li><h3>継続利用</h3><p>定期・スポットどちらも可能です。</p></li>
+      </ol>
+
+      <h2>安心の見える化</h2>
+      <CameraTrust />
+
+      <h2 id="apply">お申込みフォーム</h2>
+      <div class="placeholder-note">【開発メモ】フォーム送信先(バックエンド/通知先)は未接続です。公開前に送信処理の実装が必要です。</div>
+      <form class="entry" data-demo-form>
+        <div class="form-row">
+          <label class="field">お名前<span class="req">必須</span></label>
+          <input type="text" name="name" required />
+        </div>
+        <div class="form-row">
+          <label class="field">メールアドレス<span class="req">必須</span></label>
+          <input type="email" name="email" required />
+        </div>
+        <div class="form-row">
+          <label class="field">電話番号</label>
+          <input type="tel" name="tel" />
+        </div>
+        <div class="form-row">
+          <label class="field">ご希望の日時・頻度</label>
+          <input type="text" name="schedule" placeholder="例:毎週火・木 16:00〜19:00" />
+        </div>
+        <div class="form-row">
+          <label class="field">お子さまの年齢・人数、ご相談内容</label>
+          <textarea name="message" rows="4"></textarea>
+        </div>
+        <div class="consent-box checks">
+          <label><input type="checkbox" required /> <a href="/terms/babysitter" target="_blank">ベビーシッターサービス利用規約</a>に同意します<span class="req">必須</span></label>
+          <label><input type="checkbox" required /> <a href="/terms/camera-consent" target="_blank">カメラ利用同意書</a>の内容を確認しました<span class="req">必須</span></label>
+          <label><input type="checkbox" required /> <a href="/privacy" target="_blank">プライバシーポリシー</a>に同意します<span class="req">必須</span></label>
+        </div>
+        <p class="center"><button class="btn btn-grad btn-lg" type="submit">この内容で申し込む</button></p>
+      </form>
+    </div>
+  </section>
+
+  <script>
+    // デモ用:送信処理は未実装(要件定義書 F2 のバックエンド接続待ち)
+    document.querySelector('[data-demo-form]')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('【デモ】フォーム送信処理は未接続です。公開前にバックエンド(通知先)を設定します。');
+    });
+  </script>
+</Base>

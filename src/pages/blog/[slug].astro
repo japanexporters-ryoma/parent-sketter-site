@@ -1,0 +1,62 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', (p) => !p.data.draft);
+  return posts.map((p) => ({ params: { slug: p.id }, props: { entry: p } }));
+}
+
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const site = Astro.site?.href.replace(/\/$/, '') ?? '';
+
+// Article + author(Person) 構造化データ(要件定義書 7.3 B8)
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: d.title,
+  description: d.description,
+  datePublished: d.pubDate.toISOString(),
+  ...(d.updatedDate ? { dateModified: d.updatedDate.toISOString() } : {}),
+  author: {
+    '@type': 'Person',
+    name: '住永愛香',
+    jobTitle: 'ジーウェルビー合同会社 代表',
+    url: `${site}/author`,
+  },
+  publisher: { '@type': 'Organization', name: 'ジーウェルビー合同会社' },
+};
+---
+
+<Base
+  title={`${d.title}|ペアレントスケッター`}
+  description={d.description}
+  jsonLd={[articleLd]}
+  crumbs={[{ name: 'ブログ', href: '/blog' }, { name: d.title }]}
+>
+  <section class="section">
+    <div class="container prose">
+      <h1 style="font-size:1.7rem">{d.title}</h1>
+      <p class="article-meta" style="text-align:left">
+        公開日:{d.pubDate.toLocaleDateString('ja-JP')}
+        {d.updatedDate && ` / 更新日:${d.updatedDate.toLocaleDateString('ja-JP')}`}
+        |著者:<a href="/author">代表 住永愛香</a>
+      </p>
+
+      <Content />
+
+      <div class="author-box">
+        <div class="avatar" style="background:var(--pink)">住</div>
+        <div>
+          <strong>この記事を書いた人:住永愛香</strong>
+          <p class="muted" style="margin:4px 0 8px;font-size:0.9rem">
+            ジーウェルビー合同会社 代表。(プロフィール文はプレースホルダーです)
+          </p>
+          <a href="/author">プロフィールを見る →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

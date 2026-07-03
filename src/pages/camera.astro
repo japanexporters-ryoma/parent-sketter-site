@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import CameraTrust from '../components/CameraTrust.astro';
+---
+
+<Base
+  title="カメラ機能について(安心・安全の取り組み)|ペアレントスケッター"
+  description="ペアレントスケッターのカメラ機能は「監視」ではなく「安心の見える化」。何を録画し、誰が見られ、いつ消去されるのかを明確にご説明します。"
+  crumbs={[{ name: 'カメラ機能について' }]}
+>
+  <div class="page-head">
+    <h1>📹 カメラ機能について</h1>
+    <p>「見えない不安」をなくす、安心・安全の取り組み</p>
+  </div>
+
+  <section class="section">
+    <div class="container" style="max-width:840px">
+      <h2>カメラは「監視」ではなく「安心の見える化」です</h2>
+      <p>
+        ベビーシッターや家事代行を初めて利用するとき、いちばんの不安は「留守中・別室での様子が見えないこと」です。
+        ペアレントスケッターは、この不安に正面から向き合うためにカメラによる記録をご用意しました。
+        ご依頼主さまの安心はもちろん、<strong>スケッター自身を「言った言わない」のトラブルから守る仕組み</strong>でもあります。
+      </p>
+
+      <h2>3つの約束</h2>
+      <CameraTrust />
+
+      <h2>透明性へのこだわり</h2>
+      <table class="data">
+        <tbody>
+          <tr>
+            <th>設置場所</th>
+            <td>ご依頼主さまと事前にご相談のうえ決定します。プライベートな空間(寝室・浴室等)には設置しません。</td>
+          </tr>
+          <tr>
+            <th>同意の取得</th>
+            <td>ご利用前に<a href="/terms/camera-consent">カメラ利用同意書</a>への同意をオンラインで取得し、同意日時を記録・保管します。</td>
+          </tr>
+          <tr>
+            <th>保存期間・削除</th>
+            <td>準備中(確定次第、具体的な日数・削除方法を掲載します)</td>
+          </tr>
+          <tr>
+            <th>閲覧権限</th>
+            <td>準備中(確定次第、閲覧できる担当者の範囲を掲載します)</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="placeholder-note">【要確定】保存期間・閲覧権限者・削除ポリシーの数値は未確定事項です。確定後にこのページと同意書・プライバシーポリシーを同時に更新します。</div>
+
+      <h2>よくあるご質問(カメラ編)</h2>
+      <details class="faq">
+        <summary>カメラの利用は必須ですか?</summary>
+        <div class="a">任意です。カメラなしでのご利用もできます。</div>
+      </details>
+      <details class="faq">
+        <summary>映像を第三者に見られることはありませんか?</summary>
+        <div class="a">ありません。閲覧できるのはご依頼主さまと当社の管理担当者のみで、第三者提供は行いません。</div>
+      </details>
+      <details class="faq">
+        <summary>スタッフ側は嫌がりませんか?</summary>
+        <div class="a">スケッターには登録時にカメラの趣旨を説明し、同意のうえで働いてもらっています。むしろ「きちんと仕事をしている証明になる」と前向きに受け止められています。</div>
+      </details>
+
+      <p class="center mt-lg">
+        <a class="btn btn-grad btn-lg" href="/contact">カメラについて相談する</a>
+      </p>
+    </div>
+  </section>
+</Base>

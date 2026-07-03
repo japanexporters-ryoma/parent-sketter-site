@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="料金|ペアレントスケッター"
+  description="ペアレントスケッターの料金一覧。ベビーシッター1時間3,129円、家事代行1時間5,559円(いずれも交通費実費別途)。キャンセル規定・支払い方法もこちら。"
+  crumbs={[{ name: '料金' }]}
+>
+  <div class="page-head">
+    <h1>💰 料金</h1>
+    <p>わかりやすい時間単価制。月会費・入会金の情報もこちらに掲載予定です</p>
+  </div>
+
+  <section class="section">
+    <div class="container" style="max-width:840px">
+      <h2>基本料金</h2>
+      <table class="data center">
+        <thead>
+          <tr><th>サービス</th><th>料金(1時間あたり)</th><th>交通費</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><a href="/babysitter">ベビーシッター</a></td><td><strong style="font-size:1.3rem;color:var(--pink)">3,129円</strong></td><td>実費(別途)</td></tr>
+          <tr><td><a href="/housework">家事代行</a></td><td><strong style="font-size:1.3rem;color:var(--pink)">5,559円</strong></td><td>実費(別途)</td></tr>
+        </tbody>
+      </table>
+      <div class="placeholder-note">【要確定】税込/税抜の表記・最低利用時間・延長料金は未確定です。確定後に追記します。</div>
+
+      <h2>キャンセル規定</h2>
+      <p>準備中です。確定次第、こちらと各利用規約に明記します。</p>
+
+      <h2>お支払い方法</h2>
+      <p>準備中です(クレジットカード等を予定)。確定次第掲載します。</p>
+
+      <h2>おトクに始める</h2>
+      <p>
+        他社サービスからの乗り換え・新規登録の方向けにキャンペーンをご用意しています。
+        詳しくは<a href="/campaign">新規・乗り換えキャンペーン</a>をご覧ください。
+      </p>
+
+      <p class="center mt-lg">
+        <a class="btn btn-grad btn-lg" href="/contact">見積もり・相談してみる</a>
+      </p>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,83 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="スケッター登録(スタッフ募集)|ペアレントスケッター"
+  description="ベビーシッター・家事代行の経験者を募集中。他社プラットフォームとの掛け持ち・乗り換え歓迎。登録は1〜2分で完了します。"
+  crumbs={[{ name: 'スケッター登録' }]}
+>
+  <div class="page-head">
+    <h1>✨ スケッター登録</h1>
+    <p>あなたの経験を、ペアレントスケッターでも。掛け持ち・乗り換え歓迎です</p>
+  </div>
+
+  <section class="section">
+    <div class="container" style="max-width:760px">
+      <h2>他社サービスでご活躍中の方へ</h2>
+      <p>
+        すでにベビーシッターや家事代行のプラットフォームでお仕事をされている方の登録を歓迎しています。
+        <strong>掛け持ち登録OK・乗り換え歓迎</strong>。今の働き方はそのままに、お仕事の幅を広げませんか?
+      </p>
+      <ul>
+        <li>働く時間・エリアはあなたの希望が最優先</li>
+        <li>カメラによる記録は、スタッフを守る仕組みでもあります(言った言わないのトラブル防止)</li>
+        <li>登録後、担当者から面談のご連絡をします</li>
+      </ul>
+
+      <h2 id="form">登録フォーム</h2>
+      <div class="placeholder-note">【開発メモ】フォーム送信先(担当者:岸本さんへの通知)は未接続です。公開前に送信処理の実装が必要です。</div>
+      <form class="entry" data-demo-form>
+        <div class="form-row">
+          <label class="field">お名前<span class="req">必須</span></label>
+          <input type="text" name="name" required />
+        </div>
+        <div class="form-row">
+          <label class="field">ご連絡先(メールアドレス)<span class="req">必須</span></label>
+          <input type="email" name="email" required />
+        </div>
+        <div class="form-row">
+          <label class="field">ご連絡先(電話番号)</label>
+          <input type="tel" name="tel" />
+        </div>
+        <div class="form-row">
+          <label class="field">現在登録中のプラットフォーム名</label>
+          <input type="text" name="platform" placeholder="例:○○シッター、△△家事代行(複数可・未登録でもOK)" />
+        </div>
+        <div class="form-row">
+          <label class="field">対応可能サービス<span class="req">必須</span></label>
+          <select name="services" required>
+            <option value="">選択してください</option>
+            <option>ベビーシッター</option>
+            <option>家事代行</option>
+            <option>両方</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label class="field">保有資格</label>
+          <input type="text" name="qualifications" placeholder="例:保育士、看護師、整理収納アドバイザー など" />
+        </div>
+        <div class="form-row">
+          <label class="field">稼働可能エリア・時間帯</label>
+          <input type="text" name="availability" placeholder="例:東京23区東部/平日10時〜17時" />
+        </div>
+        <div class="form-row">
+          <label class="field">自己PR</label>
+          <textarea name="pr" rows="4" placeholder="経験年数、得意なこと、お仕事への想いなど"></textarea>
+        </div>
+        <div class="consent-box checks">
+          <label><input type="checkbox" required /> <a href="/privacy" target="_blank">プライバシーポリシー</a>(個人情報の取り扱い)に同意します<span class="req">必須</span></label>
+        </div>
+        <p class="center"><button class="btn btn-grad btn-lg" type="submit">この内容で登録する</button></p>
+        <p class="muted center" style="font-size:0.85rem">送信後、自動返信メールをお送りし、担当者よりご連絡いたします。</p>
+      </form>
+    </div>
+  </section>
+
+  <script>
+    document.querySelector('[data-demo-form]')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('【デモ】フォーム送信処理は未接続です。公開前にバックエンド(担当者への通知)を設定します。');
+    });
+  </script>
+</Base>

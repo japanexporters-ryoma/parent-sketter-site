@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import { faqs } from '../data/faq';
+
+const categories = [...new Set(faqs.map((f) => f.category))];
+
+// FAQPage 構造化データ(要件定義書 7.2 A2:AI回答の引用源)
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<Base
+  title="よくあるご質問(FAQ)|ペアレントスケッター"
+  description="ペアレントスケッターのよくあるご質問。料金・キャンセル、カメラ・プライバシー、スケッター、対応エリア、登録・乗り換えについてお答えします。"
+  jsonLd={[faqLd]}
+  crumbs={[{ name: 'FAQ' }]}
+>
+  <div class="page-head">
+    <h1>❓ よくあるご質問</h1>
+    <p>お問い合わせの前に、こちらもご確認ください</p>
+  </div>
+
+  <section class="section">
+    <div class="container" style="max-width:800px">
+      {categories.map((cat) => (
+        <div>
+          <h2 style="border-left:6px solid var(--sky);padding-left:14px">{cat}</h2>
+          {faqs
+            .filter((f) => f.category === cat)
+            .map((f) => (
+              <details class="faq">
+                <summary>{f.q}</summary>
+                <div class="a">{f.a}</div>
+              </details>
+            ))}
+        </div>
+      ))}
+
+      <div class="card center mt-lg" style="background:var(--cream)">
+        <h3>解決しないときは</h3>
+        <p class="muted">お気軽にお問い合わせください。</p>
+        <a class="btn btn-grad" href="/contact">お問い合わせへ</a>
+      </div>
+    </div>
+  </section>
+</Base>

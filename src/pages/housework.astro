@@ -1,0 +1,106 @@
+---
+import Base from '../layouts/Base.astro';
+import CameraTrust from '../components/CameraTrust.astro';
+
+const serviceLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'ペアレントスケッター 家事代行サービス',
+  serviceType: '家事代行(カメラ付き)',
+  provider: { '@type': 'Organization', name: 'ジーウェルビー合同会社' },
+  offers: {
+    '@type': 'Offer',
+    price: '5559',
+    priceCurrency: 'JPY',
+    description: '1時間あたり5,559円(交通費実費別途)',
+  },
+};
+---
+
+<Base
+  title="家事代行サービス(1時間5,559円)|ペアレントスケッター"
+  description="ペアレントスケッターの家事代行は1時間5,559円(交通費実費別途)。料理・掃除・洗濯・整理収納をプロが代行。カメラによる安心の見える化つきで留守中も安心です。"
+  jsonLd={[serviceLd]}
+  crumbs={[{ name: '家事代行サービス' }]}
+>
+  <div class="page-head">
+    <h1>🏠 家事代行サービス</h1>
+    <p>暮らしの「回らない」を、プロがまとめて解決します</p>
+  </div>
+
+  <section class="section">
+    <div class="container" style="max-width:840px">
+      <h2>サービス内容</h2>
+      <p>
+        料理の作り置き、掃除、洗濯、整理収納など、日常の家事を幅広く代行します。
+        <strong>ご不在中のご依頼でも、カメラによる記録で作業の様子を確認できる</strong>のがペアレントスケッターの特長です。
+      </p>
+      <ul>
+        <li>料理(作り置き・下ごしらえ)</li>
+        <li>掃除(リビング・水回り・お風呂・トイレなど)</li>
+        <li>洗濯・アイロンがけ</li>
+        <li>整理収納・買い物代行(範囲は準備中)</li>
+      </ul>
+
+      <h2>料金</h2>
+      <table class="data">
+        <tbody>
+          <tr><th>基本料金</th><td><strong>1時間 5,559円</strong></td></tr>
+          <tr><th>交通費</th><td>実費(別途)</td></tr>
+          <tr><th>対応時間帯</th><td>準備中(確定次第掲載します)</td></tr>
+          <tr><th>対応エリア</th><td>準備中(確定次第掲載します)</td></tr>
+        </tbody>
+      </table>
+
+      <h2>ご利用の流れ</h2>
+      <ol class="flow mt-lg">
+        <li><h3>お申込み</h3><p>下のフォームまたはお問い合わせから。</p></li>
+        <li><h3>ヒアリング</h3><p>ご自宅の状況・優先したい家事をお伺いします。</p></li>
+        <li><h3>マッチング</h3><p>ご希望に合うスケッターをご紹介します。</p></li>
+        <li><h3>初回訪問</h3><p>物品の場所ややり方の確認。カメラご利用の場合は設置位置もご相談。</p></li>
+        <li><h3>継続利用</h3><p>定期・スポットどちらも可能です。</p></li>
+      </ol>
+
+      <h2>安心の見える化</h2>
+      <CameraTrust />
+
+      <h2 id="apply">お申込みフォーム</h2>
+      <div class="placeholder-note">【開発メモ】フォーム送信先(バックエンド/通知先)は未接続です。公開前に送信処理の実装が必要です。</div>
+      <form class="entry" data-demo-form>
+        <div class="form-row">
+          <label class="field">お名前<span class="req">必須</span></label>
+          <input type="text" name="name" required />
+        </div>
+        <div class="form-row">
+          <label class="field">メールアドレス<span class="req">必須</span></label>
+          <input type="email" name="email" required />
+        </div>
+        <div class="form-row">
+          <label class="field">電話番号</label>
+          <input type="tel" name="tel" />
+        </div>
+        <div class="form-row">
+          <label class="field">ご希望の日時・頻度</label>
+          <input type="text" name="schedule" placeholder="例:隔週土曜 10:00〜13:00" />
+        </div>
+        <div class="form-row">
+          <label class="field">ご依頼したい家事・ご相談内容</label>
+          <textarea name="message" rows="4"></textarea>
+        </div>
+        <div class="consent-box checks">
+          <label><input type="checkbox" required /> <a href="/terms/housework" target="_blank">家事代行サービス利用規約</a>に同意します<span class="req">必須</span></label>
+          <label><input type="checkbox" required /> <a href="/terms/camera-consent" target="_blank">カメラ利用同意書</a>の内容を確認しました<span class="req">必須</span></label>
+          <label><input type="checkbox" required /> <a href="/privacy" target="_blank">プライバシーポリシー</a>に同意します<span class="req">必須</span></label>
+        </div>
+        <p class="center"><button class="btn btn-grad btn-lg" type="submit">この内容で申し込む</button></p>
+      </form>
+    </div>
+  </section>
+
+  <script>
+    document.querySelector('[data-demo-form]')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('【デモ】フォーム送信処理は未接続です。公開前にバックエンド(通知先)を設定します。');
+    });
+  </script>
+</Base>

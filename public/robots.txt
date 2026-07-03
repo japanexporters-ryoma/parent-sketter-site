@@ -1,0 +1,32 @@
+# ペアレントスケッター robots.txt
+# AI検索クローラーを明示的に許可(要件定義書 7.2 A3)
+
+User-agent: *
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# TODO: 本番ドメイン確定後にURLを差し替え
+Sitemap: https://parentsketter.example.com/sitemap-index.xml

@@ -1,0 +1,158 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  /** ページ固有のJSON-LD(構造化データ)を追加する場合に渡す */
+  jsonLd?: object[];
+  /** パンくず: [{name, href}] トップは自動付与 */
+  crumbs?: { name: string; href?: string }[];
+}
+
+const { title, description, jsonLd = [], crumbs } = Astro.props;
+const site = Astro.site?.href.replace(/\/$/, '') ?? '';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+
+// 全ページ共通:運営組織の構造化データ(要件定義書 7.2 A2)
+// TODO: 住所・電話番号は公開可否の確定後に追記(NAP統一)
+const orgLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'ジーウェルビー合同会社',
+  brand: { '@type': 'Brand', name: 'ペアレントスケッター' },
+  url: site,
+  logo: `${site}/images/logo.jpg`,
+};
+
+const crumbList = crumbs
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'トップ', item: site + '/' },
+        ...crumbs.map((c, i) => ({
+          '@type': 'ListItem',
+          position: i + 2,
+          name: c.name,
+          ...(c.href ? { item: site + c.href } : {}),
+        })),
+      ],
+    }
+  : null;
+
+const nav = [
+  { href: '/babysitter', label: 'ベビーシッター' },
+  { href: '/housework', label: '家事代行' },
+  { href: '/pricing', label: '料金' },
+  { href: '/staff', label: 'スケッター紹介' },
+  { href: '/camera', label: 'カメラの安心' },
+  { href: '/flow', label: 'ご利用の流れ' },
+  { href: '/faq', label: 'FAQ' },
+  { href: '/blog', label: 'ブログ' },
+];
+const current = Astro.url.pathname.replace(/\/$/, '');
+
+// PREVIEW=1 でビルドすると noindex を付与(確認用デプロイが検索結果に載るのを防ぐ)
+const isPreview = !!process.env.PREVIEW;
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {isPreview && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={`${site}/images/logo.jpg`} />
+    <meta property="og:site_name" content="ペアレントスケッター" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script type="application/ld+json" set:html={JSON.stringify(orgLd)} />
+    {crumbList && <script type="application/ld+json" set:html={JSON.stringify(crumbList)} />}
+    {jsonLd.map((ld) => <script type="application/ld+json" set:html={JSON.stringify(ld)} />)}
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="inner">
+        <a class="brand" href="/">
+          <img src="/images/logo.jpg" alt="ペアレントスケッター PARENT SKETTER by Babe" />
+          <span class="brand-sub">カメラ付き<br />ベビーシッター&家事代行</span>
+        </a>
+        <nav class="global-nav" aria-label="グローバルナビゲーション">
+          <ul>
+            {nav.map((n) => (
+              <li>
+                <a href={n.href} aria-current={current === n.href ? 'page' : undefined}>{n.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <a class="btn btn-grad header-cta" href="/sketter-entry">スケッター登録</a>
+      </div>
+    </header>
+
+    {crumbs && (
+      <div class="container breadcrumb">
+        <ol>
+          <li><a href="/">トップ</a></li>
+          {crumbs.map((c) => <li>{c.href ? <a href={c.href}>{c.name}</a> : c.name}</li>)}
+        </ol>
+      </div>
+    )}
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <div class="foot-title">ペアレントスケッター</div>
+          <p style="font-size:0.9rem">
+            カメラで「安心の見える化」を実現する、ベビーシッター&家事代行サービス。<br />
+            運営:ジーウェルビー合同会社
+          </p>
+        </div>
+        <div>
+          <div class="foot-title">サービス</div>
+          <ul>
+            <li><a href="/babysitter">ベビーシッターサービス</a></li>
+            <li><a href="/housework">家事代行サービス</a></li>
+            <li><a href="/pricing">料金</a></li>
+            <li><a href="/campaign">新規・乗り換えキャンペーン</a></li>
+            <li><a href="/sketter-entry">スケッター登録(スタッフ募集)</a></li>
+            <li><a href="/author">代表プロフィール</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="foot-title">サポート・規約</div>
+          <ul>
+            <li><a href="/contact">お問い合わせ</a></li>
+            <li><a href="/terms/babysitter">ベビーシッターサービス利用規約</a></li>
+            <li><a href="/terms/housework">家事代行サービス利用規約</a></li>
+            <li><a href="/terms/camera-consent">カメラ利用同意書</a></li>
+            <li><a href="/privacy">プライバシーポリシー</a></li>
+            <li><a href="/tokushoho">特定商取引法に基づく表記</a></li>
+            <li><a href="/about">会社概要</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="copyright">© {new Date().getFullYear()} G-Wellbee LLC. All rights reserved.</p>
+    </footer>
+
+    <a class="chat-fab" href="/contact" aria-label="お問い合わせ">💬 お問い合わせ</a>
+  </body>
+</html>

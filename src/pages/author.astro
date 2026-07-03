@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+
+const site = Astro.site?.href.replace(/\/$/, '') ?? '';
+const personLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: '住永愛香',
+  jobTitle: '代表',
+  worksFor: { '@type': 'Organization', name: 'ジーウェルビー合同会社' },
+  url: `${site}/author`,
+};
+---
+
+<Base
+  title="代表プロフィール 住永愛香|ペアレントスケッター"
+  description="ペアレントスケッターを運営するジーウェルビー合同会社 代表・住永愛香のプロフィール。ブログ記事はすべて代表が執筆・最終確認しています。"
+  jsonLd={[personLd]}
+  crumbs={[{ name: '代表プロフィール' }]}
+>
+  <div class="page-head">
+    <h1>代表プロフィール</h1>
+    <p>ブログ記事はすべて代表が執筆・最終確認しています</p>
+  </div>
+
+  <section class="section">
+    <div class="container" style="max-width:720px">
+      <div class="center">
+        <!-- TODO: 写真受領後に差し替え -->
+        <div class="avatar" style="background:var(--pink);width:140px;height:140px;font-size:2.8rem">住</div>
+        <h2 style="margin:12px 0 4px">住永 愛香<span class="muted" style="font-size:0.9rem">(すみなが あいか)</span></h2>
+        <p class="muted">ジーウェルビー合同会社 代表</p>
+      </div>
+
+      <div class="placeholder-note">
+        【プレースホルダー】以下の経歴・メッセージはダミー文章です。ご本人の写真・経歴・メッセージを受領後に差し替えます。読み仮名も要確認。
+      </div>
+
+      <h2>経歴(ダミー)</h2>
+      <p>
+        ここに代表の経歴が入ります。子育て・保育・家事支援分野での経験、ペアレントスケッターを立ち上げるまでの歩みなどを記載予定です。(ダミー文章)
+      </p>
+
+      <h2>メッセージ(ダミー)</h2>
+      <blockquote style="border-left:4px solid var(--pink);margin:1em 0;padding:8px 20px;background:var(--cream);border-radius:0 10px 10px 0">
+        ここに代表からのメッセージが入ります。「カメラで安心を見える化したい」という想い、利用者・スケッター双方への言葉などを記載予定です。(ダミー文章)
+      </blockquote>
+
+      <h2>この著者の記事</h2>
+      <p><a href="/blog">ブログ一覧を見る →</a></p>
+    </div>
+  </section>
+</Base>

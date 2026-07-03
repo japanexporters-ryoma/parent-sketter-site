@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="お問い合わせ|ペアレントスケッター"
+  description="ペアレントスケッターへのお問い合わせはこちら。サービス内容・料金・カメラ機能など、どんなことでもお気軽にご相談ください。"
+  crumbs={[{ name: 'お問い合わせ' }]}
+>
+  <div class="page-head">
+    <h1>💬 お問い合わせ</h1>
+    <p>「うちの場合はどうなる?」など、どんなことでもどうぞ</p>
+  </div>
+
+  <section class="section">
+    <div class="container" style="max-width:760px">
+      <div class="placeholder-note">
+        【フェーズ2予定】AIチャットボット(よくある質問への自動応答+有人対応へのエスカレーション)はフェーズ2で導入予定です。当面はこちらのフォームをご利用ください。
+      </div>
+
+      <h2>お問い合わせフォーム</h2>
+      <div class="placeholder-note">【開発メモ】フォーム送信先は未接続です。公開前に送信処理の実装が必要です。</div>
+      <form class="entry" data-demo-form>
+        <div class="form-row">
+          <label class="field">お名前<span class="req">必須</span></label>
+          <input type="text" name="name" required />
+        </div>
+        <div class="form-row">
+          <label class="field">メールアドレス<span class="req">必須</span></label>
+          <input type="email" name="email" required />
+        </div>
+        <div class="form-row">
+          <label class="field">お問い合わせの種類</label>
+          <select name="type">
+            <option>サービス全般について</option>
+            <option>ベビーシッターについて</option>
+            <option>家事代行について</option>
+            <option>カメラ機能について</option>
+            <option>料金・キャンペーンについて</option>
+            <option>スケッター登録について</option>
+            <option>その他</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label class="field">お問い合わせ内容<span class="req">必須</span></label>
+          <textarea name="message" rows="6" required></textarea>
+        </div>
+        <div class="consent-box checks">
+          <label><input type="checkbox" required /> <a href="/privacy" target="_blank">プライバシーポリシー</a>に同意します<span class="req">必須</span></label>
+        </div>
+        <p class="center"><button class="btn btn-grad btn-lg" type="submit">送信する</button></p>
+      </form>
+
+      <p class="center muted mt-lg">
+        よくあるご質問は<a href="/faq">FAQ</a>にもまとめています。
+      </p>
+    </div>
+  </section>
+
+  <script>
+    document.querySelector('[data-demo-form]')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('【デモ】フォーム送信処理は未接続です。公開前にバックエンドを設定します。');
+    });
+  </script>
+</Base>

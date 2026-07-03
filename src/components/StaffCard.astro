@@ -1,0 +1,19 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  staff: CollectionEntry<'staff'>;
+}
+const { staff } = Astro.props;
+const d = staff.data;
+---
+<a class="card staff-card" href={`/staff/${staff.id}`}>
+  <div class="avatar" style={`background:${d.color}`}>{d.name.charAt(0)}</div>
+  <h3 style="margin:0 0 4px">{d.name}</h3>
+  <div>
+    {d.services.map((s) => <span class="tag">{s}</span>)}
+  </div>
+  <p class="muted" style="font-size:0.85rem; margin:10px 0 0">
+    {d.areas} / {d.qualifications.length > 0 ? d.qualifications[0] + (d.qualifications.length > 1 ? ' ほか' : '') : '資格情報準備中'}
+  </p>
+</a>
